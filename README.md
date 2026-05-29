@@ -122,7 +122,7 @@ student@so:~/.../content/assignments/parallel-firewall/tests$ ./grade.sh
 ```
 
 Note that this requires linters being available.
-The easiest way to test the project is to use a Docker-based setup with everything installed and configured (see the [README.checker.md](README.checker.md) file for instructions).
+The easiest way to test the project is to use a Docker-based setup with everything installed and configured.
 
 To create the tests, run:
 
