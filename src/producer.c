@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include <string.h>
+#include <unistd.h>
+#include <fcntl.h>
+
+#include "ring_buffer.h"
+#include "packet.h"
+#include "utils.h"
+#include "producer.h"
+
+void publish_data(so_ring_buffer_t *rb, const char *filename)
+{
+	char buffer[PKT_SZ];
+	ssize_t sz;
+	int fd;
+	//added for testing purposes
+	memset(&buffer, 0, PKT_SZ);
+
+	fd = open(filename, O_RDONLY);
+	DIE(fd < 0, "open");
+
+	while ((sz = read(fd, buffer, PKT_SZ)) != 0) {
+		DIE(sz != PKT_SZ, "packet truncated");
+
+		/* enequeue packet into ring buffer */
+		while (rb->stop_flag == 69)
+			sched_yield();
+
+		ring_buffer_enqueue(rb, buffer, sz);
+	}
+
+	ring_buffer_stop(rb);
+}
